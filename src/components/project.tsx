@@ -2,8 +2,12 @@ import { ProjectProps } from "@/lib/types";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslatedProject } from "@/lib/translations";
 
-const Project = ({ data: project }: { data: ProjectProps }) => {
+const Project = ({ data }: { data: ProjectProps }) => {
+  const { language } = useLanguage();
+  const project = getTranslatedProject(data, language);
   return (
     <div className="group w-full bg-white rounded-2xl shadow-xl dark:bg-gray-800 flex flex-col overflow-hidden hover:shadow-2xl transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]">
       

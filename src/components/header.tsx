@@ -3,10 +3,17 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { scrollToSection } from "@/lib/helper";
 import ThemeSwitcher from "@/components/themeSwitcher";
+import LanguageSwitcher from "@/components/languageSwitcher";
 import { useTheme } from "@/context/ThemeContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { uiTranslations } from "@/lib/translations";
+
+const SECTION_IDS = ["about", "resume", "work"];
 
 const Header = () => {
   const { theme } = useTheme();
+  const { language } = useLanguage();
+  const t = uiTranslations[language];
   const [isOpen, setOpen] = useState(false);
   const [isFixed, setFixed] = useState(false);
   const [visitors, setVisitors] = useState(null);
@@ -14,9 +21,9 @@ const Header = () => {
   const headerRef = useRef(null);
 
   const navItems = [
-    { label: "About Me", link: "about", icon: "👩‍💻" },
-    { label: "Resume", link: "resume", icon: "📄" },
-    { label: "Work", link: "work", icon: "🎨" },
+    { label: t.nav.about, link: "about", icon: "👩‍💻" },
+    { label: t.nav.resume, link: "resume", icon: "📄" },
+    { label: t.nav.work, link: "work", icon: "🎨" },
   ];
 
   const toggleMenu = () => {
@@ -28,8 +35,7 @@ const Header = () => {
     const handleScroll = () => {
       setFixed(window.scrollY > 80);
   
-      const sections = navItems.map((item) => item.link);
-      for (const section of sections) {
+      for (const section of SECTION_IDS) {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
@@ -112,23 +118,25 @@ const Header = () => {
               className="ml-2 px-4 py-2 text-sm relative overflow-hidden group border border-blue-500 rounded-md text-blue-500 hover:text-white dark:text-blue-400 dark:hover:text-white transition-colors duration-300"
               onClick={() => scrollToSection("contact")}
             >
-              <span className="relative z-10">Contact Me</span>
+              <span className="relative z-10">{t.nav.contact}</span>
             </button>
 
-            {/* Grouping ThemeSwitcher + Visitors */}
-            <div className="flex items-center gap-x-4 ml-4">
+            {/* Grouping ThemeSwitcher + LanguageSwitcher + Visitors */}
+            <div className="flex items-center gap-x-2 ml-4">
               <ThemeSwitcher />
+              <LanguageSwitcher />
               {visitors && (
                 <span className="relative px-3 py-1 text-sm font-semibold bg-blue-100 dark:bg-blue-800 text-blue-600 dark:text-blue-200 rounded-full shadow-sm animate-fade-in border border-blue-300 dark:border-blue-700">
-                  {visitors} visitors
+                  {visitors} {t.nav.visitors}
                 </span>
               )}
             </div>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center space-x-4 md:hidden">
+          <div className="flex items-center space-x-2 md:hidden">
             <ThemeSwitcher />
+            <LanguageSwitcher />
             <button
               onClick={toggleMenu}
               className="w-10 h-10 flex justify-center items-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none transition-colors duration-300"
@@ -188,7 +196,7 @@ const Header = () => {
               toggleMenu();
             }}
           >
-            Contact Me
+            {t.nav.contact}
           </button>
         </div>
       </div>

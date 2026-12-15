@@ -5,8 +5,12 @@ import Title from "@/components/Title";
 import {ProjectProps} from "@/lib/types";
 import Project from "@/components/project";
 import Loading from "@/app/projects/loading";
+import { useLanguage } from "@/context/LanguageContext";
+import { uiTranslations } from "@/lib/translations";
 
 export default function Projects() {
+  const { language } = useLanguage();
+  const t = uiTranslations[language];
 
   const [loading, setLoading] = useState(true);
   const [projects, setProjects] = useState([]);
@@ -30,9 +34,9 @@ export default function Projects() {
   return (
     <section className="bg-white dark:bg-gray-900">
       <div className="container px-6 py-10 mx-auto">
-        <Title>Projects</Title>
+        <Title>{t.work.projectsTitle}</Title>
         <p className="mt-4  text-gray-500 dark:text-gray-300">
-          Take a look at some of my recent projects.
+          {t.work.projectsSubtitle}
         </p>
         <div className="grid grid-cols-1 gap-8 mt-8 xl:mt-12 xl:gap-12 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project: ProjectProps, index) => (

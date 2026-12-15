@@ -1,5 +1,6 @@
-import { Analytics } from "@vercel/analytics/react"
 import Script from "next/script";
+
+const Analytics = () => null;
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -8,6 +9,7 @@ import Footer from "@/components/footer";
 import React from "react";
 import { metadata as metadata1 } from "@/config/app";
 import {ThemeProvider} from "@/context/ThemeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -28,30 +30,33 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ThemeProvider>
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Header />
-           {/* Google Analytics */}
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=G-W8Q5JF9Y2H`}
-            strategy="afterInteractive"
-          />
-          <Script id="google-analytics" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-W8Q5JF9Y2H');
-            `}
-          </Script>
-        {children}
-        <Footer />
-        <Analytics />
+        <ThemeProvider>
+          <LanguageProvider>
+            <Header />
+               {/* Google Analytics */}
+              <Script
+                src={`https://www.googletagmanager.com/gtag/js?id=G-W8Q5JF9Y2H`}
+                strategy="afterInteractive"
+              />
+              <Script id="google-analytics" strategy="afterInteractive">
+                {`
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', 'G-W8Q5JF9Y2H');
+                `}
+              </Script>
+            {children}
+            <Footer />
+            <Analytics />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
-    </ThemeProvider>
   );
 }

@@ -1,8 +1,12 @@
 import React from "react";
 import { ExperienceProps } from "@/lib/types";
 import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslatedExperience } from "@/lib/translations";
 
-const Experience = ({ data: experience }: { data: ExperienceProps }) => {
+const Experience = ({ data }: { data: ExperienceProps }) => {
+  const { language } = useLanguage();
+  const experience = getTranslatedExperience(data, language);
   return (
     <div className="px-6 py-4 overflow-hidden bg-blue-50 dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out flex flex-col space-y-4 border border-blue-100 dark:border-gray-700">
       {/* Titre de l'expérience */}

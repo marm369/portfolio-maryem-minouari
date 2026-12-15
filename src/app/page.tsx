@@ -4,6 +4,8 @@ import { scrollToSection } from "@/lib/helper";
 import ContactForm from "@/components/contactForm";
 import { useEffect, useState } from "react";
 import { useTheme } from "@/context/ThemeContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { uiTranslations } from "@/lib/translations";
 import ResumeTabTitle from "@/components/ResumeTabTitle";
 import {
   CertificateProps,
@@ -39,6 +41,8 @@ export default function Home() {
   const [certificates, setCertificates] = useState([]);
 
   const { theme } = useTheme();
+  const { language } = useLanguage();
+  const t = uiTranslations[language];
   useEffect(() => {
     const fetchData = async () => {
       await fetch("/api/experiences")
@@ -73,27 +77,26 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row items-center justify-between">
             <div className="lg:w-1/2 text-center lg:text-left mb-10 lg:mb-0">
               <Title textClass="text-4xl lg:text-5xl font-bold mb-4 text-white">
-                {`Hi, I'm Maryem MINOUARI`}
+                {t.hero.greeting}
               </Title>
               <h3 className="text-2xl mt-4 lg:text-3xl font-semibold mb-4 text-blue-300">
-                AI Engineer | Generative AI & Machine Learning
+                {t.hero.role}
               </h3>
               <p className="text-lg text-gray-300 mb-8">
-                Master&apos;s graduate in Artificial Intelligence, passionate about building intelligent applications and deploying AI solutions.
-                I work across machine learning, large language models, data engineering and AI-powered applications, with a focus on turning complex problems into practical solutions.
+                {t.hero.bio}
               </p>
               <div className="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
                 <button
                   onClick={() => setResumeModalOpen(true)}
                   className="px-8 py-3 text-lg font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors duration-300"
                 >
-                  Resume
+                  {t.hero.resumeBtn}
                 </button>
                 <button
                   onClick={() => scrollToSection("contact")}
                   className="px-8 py-3 text-lg font-medium text-white border-2 border-white rounded-md hover:bg-white hover:text-blue-900 transition-colors duration-300"
                 >
-                  Contact Me
+                  {t.hero.contactBtn}
                 </button>
               </div>
             </div>
@@ -124,9 +127,9 @@ export default function Home() {
       <section id="about">
         <div className="container px-6 py-10 mx-auto">
           <h4 className="text-xl font-medium text-blue-500 dark:text-blue-400 mb-2">
-            About me
+            {t.about.eyebrow}
           </h4>
-          <Title>Artificial Intelligence Enthusiast & Engineer</Title>
+          <Title>{t.about.title}</Title>
         </div>
         <main className="relative z-20 max-w-7xl mx-auto md:flex md:justify-center md:items-center">
           <div className="absolute w-full bg-blue-100 dark:bg-gray-700 -z-10 h-36 md:h-72 rounded-2xl" />
@@ -143,34 +146,16 @@ export default function Home() {
             </div>
             <div className="w-full md:w-1/2 bg-blue-50 dark:bg-gray-700 p-6 rounded-2xl shadow-lg">
               <div className="prose dark:prose-invert max-w-none">
-                <p
-                  className={`text-lg leading-relaxed mb-4 ${
-                    theme === "dark" ? "text-gray-300" : "text-gray-800"
-                  }`}
-                >
-                  {`I'm Maryem MINOUARI, an engineer with a background in Software Engineering and a Master's degree in Artificial Intelligence.`}
-                </p>
-                <p
-                  className={`text-lg leading-relaxed ${
-                    theme === "dark" ? "text-gray-300" : "text-gray-800"
-                  }`}
-                >
-                  {`I focus on developing intelligent AI solutions using machine learning and generative AI across the whole AI lifecycle.`}
-                </p>
-                <p
-                  className={`text-lg leading-relaxed ${
-                    theme === "dark" ? "text-gray-300" : "text-gray-800"
-                  }`}
-                >
-                  {`My experience spans computer vision, predictive modeling, large language models, and machine translation evaluation.`}
-                </p>
-                <p
-                  className={`text-lg leading-relaxed ${
-                    theme === "dark" ? "text-gray-300" : "text-gray-800"
-                  }`}
-                >
-                  {`Driven by curiosity, I transform emerging AI technologies into impactful, practical solutions.`}
-                </p>
+                {t.about.paragraphs.map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className={`text-lg leading-relaxed ${idx === 0 ? "mb-4" : ""} ${
+                      theme === "dark" ? "text-gray-300" : "text-gray-800"
+                    }`}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </div>
             </div>
           </div>
@@ -181,30 +166,32 @@ export default function Home() {
         <div className="container px-6 py-12 mx-auto">
           <div className="mt-8 xl:mt-16 lg:grid lg:grid-cols-3 lg:gap-12">
             <div className="lg:col-span-1 lg:sticky lg:top-24 lg:self-start">
-              <Title>My Resume</Title>
+              <Title>{t.resume.title}</Title>
               <p className="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300">
-                Below is a summary of my professional experience, educational
-                background, and key skills. Each section highlights my journey
-                and the expertise I’ve developed throughout my career.
+                {t.resume.description}
               </p>
               <div className="mt-4 space-y-4 lg:mt-8">
                 <ResumeTabTitle
                   tab="experience"
+                  label={t.resume.tabs.experience}
                   selectedTab={resumeTab}
                   handleClick={() => setResumeTab("experience")}
                 />
                 <ResumeTabTitle
                   tab="education"
+                  label={t.resume.tabs.education}
                   selectedTab={resumeTab}
                   handleClick={() => setResumeTab("education")}
                 />
                 <ResumeTabTitle
                   tab="skills"
+                  label={t.resume.tabs.skills}
                   selectedTab={resumeTab}
                   handleClick={() => setResumeTab("skills")}
                 />
                 <ResumeTabTitle
                   tab="certificates"
+                  label={t.resume.tabs.certificates}
                   selectedTab={resumeTab}
                   handleClick={() => setResumeTab("certificates")}
                 />
@@ -215,10 +202,10 @@ export default function Home() {
               {resumeTab === "experience" && (
                 <div className="mb-12">
                   <h2 className="text-2xl font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">
-                    Experience
+                    {t.resume.sections.experience.title}
                   </h2>
                   <p className="my-2 text-gray-600 dark:text-gray-300">
-                    An overview of my professional internships and the practical experience I&apos;ve gained in software engineering, artificial intelligence, and data science.
+                    {t.resume.sections.experience.description}
                   </p>
                   <div className="py-2 grid lg:grid-cols-2 gap-4 max-h-screen overflow-y-auto">
                     {experiencesLoading ? (
@@ -239,11 +226,10 @@ export default function Home() {
               {resumeTab === "education" && (
                 <div className="mb-12">
                   <h2 className="text-2xl font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">
-                    Education
+                    {t.resume.sections.education.title}
                   </h2>
                   <p className="my-2 text-gray-600 dark:text-gray-300">
-                    My educational background includes a degree in Software
-                    Engineering and Computer Systems Integration.
+                    {t.resume.sections.education.description}
                   </p>
                   <div className="py-2 grid lg:grid-cols-2 gap-4 max-h-screen overflow-y-auto">
                     {educationsLoading ? (
@@ -261,10 +247,10 @@ export default function Home() {
               {resumeTab === "skills" && (
                 <div className="mb-12">
                   <h2 className="text-2xl font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">
-                    Skills
+                    {t.resume.sections.skills.title}
                   </h2>
                   <p className="my-2 text-gray-600 dark:text-gray-300">
-                    {`I have a wide range of skills that I've developed throughout my career as a software engineer.`}
+                    {t.resume.sections.skills.description}
                   </p>
                   <div className="py-2 grid lg:grid-cols-4 grid-cols-3 gap-4 max-h-screen overflow-y-auto">
                     {skillsLoading ? (
@@ -280,10 +266,10 @@ export default function Home() {
               {resumeTab === "certificates" && (
                 <div className="mb-12">
                   <h2 className="text-2xl font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">
-                    Certificates
+                    {t.resume.sections.certificates.title}
                   </h2>
                   <p className="my-2 text-gray-600 dark:text-gray-300">
-                    {`I have completed various courses and certifications to improve my skills and knowledge.`}
+                    {t.resume.sections.certificates.description}
                   </p>
                   <div className="py-2 grid lg:grid-cols-2 gap-4 max-h-screen overflow-y-auto">
                     {certificatesLoading ? (
@@ -305,10 +291,10 @@ export default function Home() {
 
       <section id="work" className="container px-6 py-10 mx-auto">
         <Title className="flex flex-col" textClass="text-center">
-          Latest Work
+          {t.work.title}
         </Title>
         <p className="mt-4 text-center text-gray-500 xl:mt-6 dark:text-gray-300">
-          Take a look at some of my recent projects.
+          {t.work.subtitle}
         </p>
         <div className="grid grid-cols-1 gap-6 mt-8 xl:mt-12 xl:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projectsLoading ? (
@@ -330,7 +316,7 @@ export default function Home() {
             href="/projects"
             className="flex mt-4 mx-auto px-6 gap-4 justify-center items-center p-2 text-blue-500 capitalize transition-colors duration-300 transform bg-blue-100 rounded-full rtl:-scale-x-100 dark:bg-gray-700 hover:bg-blue-200 dark:hover:bg-gray-800 dark:text-white hover:underline hover:text-blue-600 dark:hover:text-blue-500"
           >
-            <span>View All</span>
+            <span>{t.work.viewAll}</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="w-6 h-6"
@@ -351,9 +337,9 @@ export default function Home() {
       <section id="contact" className="container px-6 py-12 mx-auto">
         <div>
           <h4 className="text-xl font-medium text-blue-500 dark:text-blue-400">
-            Contact me
+            {t.contact.eyebrow}
           </h4>
-          <Title>{`Let's talk`}</Title>
+          <Title>{t.contact.title}</Title>
         </div>
         <div className="grid grid-cols-1 gap-12 mt-8 lg:grid-cols-2">
           <div className="grid gap-4">
@@ -362,9 +348,7 @@ export default function Home() {
                 theme === "dark" ? "text-gray-300" : "text-gray-800"
               }`}
             >
-              I’m open to new opportunities. If you have a project in mind, need
-              assistance with something, or just want to connect, feel free to
-              reach out.
+              {t.contact.intro}
             </p>
             <p className="text-gray-500 dark:text-gray-400"></p>
             <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
@@ -386,10 +370,10 @@ export default function Home() {
                   </svg>
                 </span>
                 <h2 className="mt-4 text-base font-medium text-gray-800 dark:text-white">
-                  Email
+                  {t.contact.emailTitle}
                 </h2>
                 <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                  Get in touch with me via email.
+                  {t.contact.emailSubtitle}
                 </p>
                 <p className="mt-2 text-sm text-blue-500 dark:text-blue-400">
                   {contact.email}
@@ -413,10 +397,10 @@ export default function Home() {
                   </svg>
                 </span>
                 <h2 className="mt-4 text-base font-medium text-gray-800 dark:text-white">
-                  Phone
+                  {t.contact.phoneTitle}
                 </h2>
                 <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                  Give me a call.
+                  {t.contact.phoneSubtitle}
                 </p>
                 <p className="mt-2 text-sm text-blue-500 dark:text-blue-400">
                   {contact.phone}
@@ -445,7 +429,7 @@ export default function Home() {
                   </svg>
                 </span>
                 <h2 className="mt-4 text-base font-medium text-gray-800 dark:text-white">
-                  Address
+                  {t.contact.addressTitle}
                 </h2>
                 <p className="mt-2 text-sm text-gray-500 dark:text-gray-400"></p>
                 <p className="mt-2 text-sm text-blue-500 dark:text-blue-400">

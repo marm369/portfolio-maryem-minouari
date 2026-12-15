@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { socials } from "@/config/app";
+import { useLanguage } from "@/context/LanguageContext";
+import { uiTranslations } from "@/lib/translations";
 
 // Define the type for the SocialLink component props
 interface SocialLinkProps {
@@ -28,10 +30,13 @@ const SocialLink = ({ href, title, imageSrc }: SocialLinkProps) => (
 );
 
 const FindMeCTA = () => {
+  const { language } = useLanguage();
+  const t = uiTranslations[language];
+
   return (
     <div className="bg-transparent text-white">
       <div className="container flex flex-col items-center px-4 py-8 mx-auto text-center">
-        <h2 className="text-2xl font-bold tracking-tight mb-6">Find me on</h2>
+        <h2 className="text-2xl font-bold tracking-tight mb-6">{t.hero.findMeOn}</h2>
         <div className="flex justify-center space-x-6">
           <SocialLink
             href={socials.github}

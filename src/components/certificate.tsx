@@ -1,6 +1,10 @@
 import { CertificateProps } from "@/lib/types";
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslatedCertificate } from "@/lib/translations";
 
-const Certificate = ({ data: certificate }: { data: CertificateProps }) => {
+const Certificate = ({ data }: { data: CertificateProps }) => {
+  const { language } = useLanguage();
+  const certificate = getTranslatedCertificate(data, language);
   return (
     <div
       className="flex items-end overflow-hidden bg-cover rounded-lg h-80 shadow-lg hover:shadow-xl transition-shadow duration-300"

@@ -1,8 +1,12 @@
 import { EducationProps } from "@/lib/types";
 import Image from "next/image";
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslatedEducation } from "@/lib/translations";
 
-const Education = ({ data: education }: { data: EducationProps }) => {
+const Education = ({ data }: { data: EducationProps }) => {
+  const { language } = useLanguage();
+  const education = getTranslatedEducation(data, language);
   return (
     <div className="px-4 py-3 overflow-hidden bg-blue-100 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-500 ease-in-out dark:bg-gray-800 hover:scale-105">
       <h2 className="text-md font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider transform hover:skew-x-3 transition-transform duration-300">

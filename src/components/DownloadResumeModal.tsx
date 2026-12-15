@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import { resumes } from "@/config/app";
+import { useLanguage } from "@/context/LanguageContext";
+import { uiTranslations } from "@/lib/translations";
 
 const DownloadResumeModal = ({ isOpen, close }: { isOpen: boolean; close: () => void }) => {
+  const { language } = useLanguage();
+  const t = uiTranslations[language];
+
   if (!isOpen) {
     return null;
   }
@@ -22,10 +27,10 @@ const DownloadResumeModal = ({ isOpen, close }: { isOpen: boolean; close: () => 
             <div>
               <div className="mt-4 text-center">
                 <h2 className="font-medium leading-6 text-gray-800 capitalize dark:text-white" id="modal-title">
-                  Download My Resume
+                  {t.resumeModal.title}
                 </h2>
                 <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                  Please choose your preferred language:
+                  {t.resumeModal.subtitle}
                 </p>
               </div>
             </div>

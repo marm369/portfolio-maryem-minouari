@@ -2,9 +2,13 @@
 import Link from "next/link";
 import { socials } from "@/config/app";
 import { useTheme } from "@/context/ThemeContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { uiTranslations } from "@/lib/translations";
 
 const Footer = () => {
   const { theme } = useTheme();
+  const { language } = useLanguage();
+  const t = uiTranslations[language];
   const currentYear = new Date().getFullYear();
 
   return (
@@ -20,7 +24,7 @@ const Footer = () => {
           </span>
         </Link>
         <p className="text-sm text-gray-600 dark:text-gray-300">
-          © {currentYear} Maryem Minouari. All Rights Reserved.
+          © {currentYear} Maryem Minouari. {t.footer.rights}
         </p>
         <div className="flex -mx-2">
           <a

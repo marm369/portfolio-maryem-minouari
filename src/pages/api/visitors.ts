@@ -10,8 +10,12 @@ export default async function handler(
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
+  if (!process.env.GOOGLE_SERVICE_ACCOUNT_JSON || !process.env.GA_PROPERTY_ID) {
+    return res.status(200).json({ visitors: null });
+  }
+
   try {
-    const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON!);
+    const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
 
     const auth = new google.auth.GoogleAuth({
       credentials,
