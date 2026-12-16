@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 };
 
 export const resumes = {
-  english: "",
-  french: "https://drive.google.com/file/d/172nKLBYU_SfHINrudN5YutWa9bsokSSn/view?usp=sharing",
+  english: "https://drive.google.com/file/d/1DUN2j2rYnocXYaV__icuGcxPTSyy2vlP/view?usp=sharing",
+  french: "https://drive.google.com/file/d/1iFUtwIUf0fwTVKSWOsgAb1MiwmNPWSmh/view?usp=sharing",
 }
 
 export const contact = {
